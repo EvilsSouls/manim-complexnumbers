@@ -5,10 +5,10 @@ description = "A Manim Project to showcase the Basics of Complex Numbers"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "manim>=0.20.1",
-    "manim-slides[pyside6]>=5.6.0",
-    "mf-tools>=1.4.5",
-    "pyside6==6.9.3",
+    "manim>=0.22.1",
+    "manim-slides[pyside6]>=5.7.0",
+    "mf-tools>=1.4.10",
+    # "pyside6==6.12.0",
 ]
 
 [tool.basedpyright]

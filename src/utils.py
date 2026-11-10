@@ -1,4 +1,4 @@
-from manim import DEFAULT_MOBJECT_TO_MOBJECT_BUFFER, VGroup, MarkupText, DOWN, FadeTransform, Mobject
+from manim import DEFAULT_MOBJECT_TO_MOBJECT_BUFFER, VGroup, MarkupText, DOWN, FadeTransform, Mobject, AnimationGroup, Scene
 
 from manim.typing import Point3D
 
@@ -34,3 +34,21 @@ def center_markup_text(*strings, buff=DEFAULT_MOBJECT_TO_MOBJECT_BUFFER, **kwarg
     string_group.arrange(DOWN, buff)
 
     return string_group
+
+class Combine(AnimationGroup):
+    def _setup_scene(self, scene: Scene) -> None:
+        super()._setup_scene(scene)
+        self._scene = scene
+        self._initial_mobjects = {
+            mob: mob.copy() 
+            for mob in self.group 
+            if type(mob).interpolate_color != Mobject.interpolate_color
+        }
+
+    def interpolate(self, alpha: float) -> None:
+        for mobject, initial_mobject in self._initial_mobjects.items():
+            mobject.become(initial_mobject)
+        for animation in self.animations:
+            animation._setup_scene(self._scene)
+            animation.begin()
+            animation.interpolate(alpha)

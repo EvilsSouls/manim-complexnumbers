@@ -64,7 +64,7 @@ class IntroduceNumberSystems(Slide):
         school_icon_label = VGroup(school_icon, label)
         self.play(Write(school_icon_label), run_time=2.5)
 
-        self.next_slide("Wie heißt die Gruppe dieser Zahlen?") # TODO: Perhaps consider adding a vertical slide for a tip
+        self.next_slide(notes="Wie heißt die Gruppe dieser Zahlen?") # TODO: Perhaps consider adding a vertical slide for a tip
         random_numbers = VGroup(MathTex(f"{rand_int}").move_to(3*mft.Vcis(i*TAU/AMOUNT_NUMS)) for (i, rand_int) in enumerate(np.append(self.rng.choice(np.arange(1, 100), size=AMOUNT_NUMS-1, replace=False), 0)))
         # Hacky
         self.play(ScaleInPlace(school_icon_label, 20), GrowFromCenter(random_numbers))
@@ -509,7 +509,7 @@ class IntroduceNumberSystems(Slide):
             combine_rhs=True
         )
         self.play(new_problem_animation)
-        self.next_slide("Wenn man nach x löst, erhält man die Quadratwurzel von zwei.\nWie kann man diese als Bruch darstellen?")
+        self.next_slide(notes="Wenn man nach x löst, erhält man die Quadratwurzel von zwei.\nWie kann man diese als Bruch darstellen?")
 
         variable_val_transform_animation = self.variable_val.return_translate_animation(new_lhs_prt2="", new_rhs_prt1=r"\sqrt{", new_rhs_prt2="2}", new_rhs_prt2_color=WHITE, custom_transform_target=[('L2', 'R1', {"path_arc": -np.pi}), ('R1', 'R2')])
 
@@ -599,7 +599,7 @@ class IntroduceNumberSystems(Slide):
             run_time=1.5
         )
 
-        self.next_slide("a^2 gerade weil b^2 eine ganze Zahl ist \n Beispiel geben: Dividiert man eine ungerade Zahl (3, 5, 9) durch zwei, so erhält man keine ganze Zahl \n Weil a^2 gerade ist, muss auch a selber gerade sein, denn das Wurzelziehen einer geraden Quadratzahl wird immer eine gerade Zahl liefern \n Wieder Beispiele dafür nennen (5^2 = 25 ungerade, 6^2 = 36 gerade)")
+        self.next_slide(notes="a^2 gerade weil b^2 eine ganze Zahl ist \n Beispiel geben: Dividiert man eine ungerade Zahl (3, 5, 9) durch zwei, so erhält man keine ganze Zahl \n Weil a^2 gerade ist, muss auch a selber gerade sein, denn das Wurzelziehen einer geraden Quadratzahl wird immer eine gerade Zahl liefern \n Wieder Beispiele dafür nennen (5^2 = 25 ungerade, 6^2 = 36 gerade)")
 
         newest_formula = MathTex(r"\frac{(2n)^2}{2} = b^2", font_size=70)
         newest_formula.shift(ORIGIN - newest_formula.submobjects[0][7].get_center())
@@ -627,7 +627,7 @@ class IntroduceNumberSystems(Slide):
             )
         )
 
-        self.next_slide("Somit ist auch b^2 eine gerade Zahl und so durch 2 teilbar.")
+        self.next_slide(notes="Somit ist auch b^2 eine gerade Zahl und so durch 2 teilbar.")
 
         newerer_formula = MathTex(r"2n^2 = b^2", font_size=70)
         newerer_formula.shift(ORIGIN - newerer_formula.submobjects[0][3].get_center())
@@ -641,7 +641,7 @@ class IntroduceNumberSystems(Slide):
             )
         )
 
-        self.next_slide("Wir haben gezeigt, dass es keinen vollständig gekürzten Bruch gibt, um die Wurzel 2 darzustellen. \n Weil jede Rationale Zahl durch einen vollständig gekürzten Bruch dargestellt werden kann, kann es die Wurzel zwei nicht im Bereich der Rationalen Zahlen geben. Man kann es sich als Loch vorstellen — Ähnlich wie bei den Ganzen bzw. Natürlichen Zahlen")
+        self.next_slide(notes="Wir haben gezeigt, dass es keinen vollständig gekürzten Bruch gibt, um die Wurzel 2 darzustellen. \n Weil jede Rationale Zahl durch einen vollständig gekürzten Bruch dargestellt werden kann, kann es die Wurzel zwei nicht im Bereich der Rationalen Zahlen geben. Man kann es sich als Loch vorstellen — Ähnlich wie bei den Ganzen bzw. Natürlichen Zahlen")
 
         self.play(FadeOut(newerer_formula), run_time=0.5)
 
@@ -659,115 +659,11 @@ class IntroduceNumberSystems(Slide):
             FadeIn(self.variable_val)
         )
 
-        # TODO: Change Keine Rationale Zahl to something along the lines of 'Wie kann man √2 als Bruch darstellen?'
-        # Also afterwards don't forget to remove self.following dot using del self.following_dot
-        # Perhaps I don't need to predict position, instead I can use mobject.save_state
-
-        # # Must predict position of new_pointer_label to match .next_to(self.pointer, DOWN) due to self.value_tracker not matching np.sqrt(2) yet
-        # new_pointer_label.move_to(self.nl_to_coords(np.sqrt(2))).align_to(self.pointer_label, DOWN)
-        #
-        # # Move rest of mobjects to sqrt(2) as well, with the conjecture of the irrationality of √2
-        # self.play(
-        #     ReplacementTransform(self.following_dot, self.hole),
-        #     self.value_tracker @ np.sqrt(2), # Move pointer and pointer_label to sqrt(2)
-        #     ReplacementTransform(self.pointer_label, new_pointer_label),
-        #     self.pointer.animate.set_color(RED),
-        # )
-        #
-        # # Update attributes of self to reflect scene changes
-        # del self.following_dot
-        # self.pointer_label = new_pointer_label
-        #
-        # self.next_slide(notes="Bruch besteht aus zwei ganzen Zahlen. \n (Ganze Zahlen = Negativ und Positiv) \n Fragen ob jeder mit vollständig gekürzt verstanden hat")
-        #
-        # sqrt = MathTex(r"\sqrt{2}", color=RED, font_size=55).next_to(self.pointer, UP)
-        # # Create copies of pointer and pointer_label that transform their position with `sqrt`
-        # temp_pointer = self.pointer.copy().clear_updaters()
-        # temp_label = self.pointer_label.copy().clear_updaters()
-        #
-        # temp_pointer.add_updater(lambda mobj: mobj.next_to(self.hole, DOWN), call_updater=True)
-        # temp_label.add_updater(lambda mobj: mobj.next_to(temp_pointer, DOWN), call_updater=True)
-        #
-        # # Need to already process sqrt_formula, to match positioning of √2 sqrt and sqrt_formula
-        # sqrt_formula = MathTex(r"\frac{a}{b}", r"=", r"\sqrt{2}").scale(1.5)
-        # # Match positioning of √2 glyphs from sqrt and sqrt_formula MathTex objects
-        # pos_diff = sqrt_formula[2].get_center() - sqrt.get_center()
-        # sqrt.shift(pos_diff)
-        #
-        # # Position Change should be imperceptable.
-        # # Should be safe to replace self.pointer and self.pointer_label with temp_pointer and temp_label
-        # # in order to translate position smoothly using updaters
-        # self.replace(self.pointer, temp_pointer)
-        # self.replace(self.pointer_label, temp_label)
-        #
-        # self.play(
-        #     ReplacementTransform(self.hole, sqrt), #TODO: Check why this works instead of Transform, because there was some thought I think I had when doing this
-        #     FadeOut(self.variable_val, self.number_line),
-        #     run_time=1.5
-        # )
-        #
-        # definition_rational_num = center_markup_text(
-        #     "Jede Rationale Zahl kann durch ein ",
-        #     "<i>vollständig gekürzten Bruch</i> dargestellt werden",
-        #     font_size=30
-        # ).move_to(self.TEX_LOC)
-        #
-        # self.play(
-        #     Write(definition_rational_num),
-        # )
-        #
-        # self.next_slide(notes="Wissen nicht ob Quadratwurzel 2 rationale Zahl ist. \n kann sie als vollständig gekürzter Bruch dargestellt werden?")
-        #
-        # self.play(
-        #     FadeOut(temp_pointer, temp_label),
-        #     mft.TransformByGlyphMap(
-        #         sqrt,
-        #         sqrt_formula,
-        #         ([0], [2]),
-        #         (Write, [0, 1]),
-        #         mobA_submobject_index=[],
-        #         mobB_submobject_index=[],
-        #         default_transformer=ReplacementTransform,
-        #         run_time=2,
-        #     )
-        # )
-        #
-        # sqrt_formula_squared = MathTex(r"\left(", r"\frac{a}{b}", r"\right)", r"^2", r"=", r"2").scale(1.5)
-        #
-        # self.play(
-        #     mft.TransformByGlyphMap(
-        #         sqrt_formula,
-        #         sqrt_formula_squared,
-        #         ([0], [1]),
-        #         ([1], [4]),
-        #         ([2], [5]),
-        #         (Write, [0, 2]),
-        #         (Write, [3]),
-        #         mobA_submobject_index=[],
-        #         mobB_submobject_index=[],
-        #     )
-        # )
-
     def conclusion(self):
         self.play(FadeOut(*self.mobjects))
 
-        # self.play(FadeOut(self.hole, self.pointer, self.pointer_label))
-        #
-        # square = Square()
-        # square_label = VGroup(MathTex("1", font_size=20).next_to(square, DOWN), MathTex("1", font_size=20).next_to(square, RIGHT))
-        # diagonal = LabeledLine("\\sqrt{2}", label_config={"color": YELLOW}, box_config={"color": BLACK}, frame_config = {"color": BLACK}, start=square.get_corner(DL), end=square.get_corner(UR), color=YELLOW)
-        # square_with_diagonal = VGroup(square, square_label, diagonal)
-        #
-        # money_svg = SVGMobject("assets/money.svg", stroke_color=RED, fill_opacity=1, width=2)
-        #
-        # pie = SVGMobject("assets/pie-chart.svg", fill_color=WHITE, stroke_color=GRAY, fill_opacity=1, width=2)
-        #
-        # self.play(
-        #     Write(VGroup(square_with_diagonal, money_svg, pie).arrange())
-        # )
-
     def construct(self):
-        self.start_skip_animations()
+        # self.start_skip_animations()
         self.next_slide()
         self.introduction(16)
 
@@ -800,9 +696,9 @@ class IntroduceNumberSystems(Slide):
         self.next_slide()
         self.introduction_whole_numbers()
 
-        self.next_slide("Wir setzen unsere Variable zu 5 zurück") # TODO: Somehow replace this with Jonas Weinmarkt analogy perhaps — Wants to get average amount of money he spent each day
+        self.next_slide(notes="Wir setzen unsere Variable zu 5 zurück") # TODO: Somehow replace this with Jonas Weinmarkt analogy perhaps — Wants to get average amount of money he spent each day
         self.introduction_rational_numbers()
-        self.stop_skip_animations()
+        # self.stop_skip_animations()
         self.next_slide()
 
         self.introduce_real_numbers()
