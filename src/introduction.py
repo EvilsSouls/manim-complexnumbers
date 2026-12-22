@@ -894,86 +894,14 @@ class IntroduceNumberSystems(Slide):
         self.play(FadeOut(diagonal_line, diagonal_line_label, square_group))
 
         self.next_slide(
-            notes="Wenn wir wissen wollen, 'wo' es auf dem Zahlenstrahl liegt"
-        )
-
-        self.play(
-            VGroup(
-                self.number_line, following_dot_copy, pointer_copy, pointer_label_copy
-            ).animate.shift(UP * 5)
-        )
-
-        self.remove(following_dot_copy, pointer_copy, pointer_label_copy)
-        self.add(self.following_dot, self.pointer, self.pointer_label)
-
-        self.start_skip_animations()
-
-        self.next_slide()
-
-        # Move onto new algebraic problem: Is the equation x^2=2 an impossible problem to solve in the realm of Rational Numbers?
-        new_problem_animation = self.variable_val.return_translate_animation(
-            new_lhs_prt1="x",
-            new_lhs_prt2="^2",
-            new_rhs_prt1="2",
-            new_lhs_prt1_color=WHITE,
-            custom_transform_target=("L2", "L2", {"delay": 0}),
-            # Wrapper function that passes stretch=False and replace_mobject_with_target_in_scene to FadeTransform Animation Class
-            custom_transform_animation=lambda *args, **kwargs: FadeTransform(
-                *args, **kwargs, stretch=False
-            ),
-            custom_introduce_animation=FadeIn,
-            combine_rhs=True,
-        )
-        self.play(new_problem_animation)
-        self.next_slide(
-            notes="Wenn man nach x löst, erhält man die Quadratwurzel von zwei.\nWie kann man diese als Bruch darstellen?"
-        )
-
-        variable_val_transform_animation = self.variable_val.return_translate_animation(
-            new_lhs_prt2="",
-            new_rhs_prt1=r"\sqrt{",
-            new_rhs_prt2="2}",
-            new_rhs_prt2_color=WHITE,
-            custom_transform_target=[("L2", "R1", {"path_arc": -np.pi}), ("R1", "R2")],
-        )
-
-        self.hole = Dot(
-            self.nl_to_coords(np.sqrt(2)),
-            radius=DEFAULT_DOT_RADIUS * 0.9,
-            fill_color=BLACK,
-            stroke_color=self.NAT_POINT_COLOR,
-            stroke_width=1,
-        ).set_z_index(2)
-        new_pointer_label = MathTex(r"\sqrt{2}", color=RED)
-
-        # Update Position of new_pointer_label to match the position after animation
-        self.pointer.save_state()
-        current_value_tracker_val = ~self.value_tracker
-
-        self.value_tracker @= np.sqrt(2)
-        self.pointer.update()
-        new_pointer_label.next_to(self.pointer, DOWN)
-
-        self.value_tracker @= current_value_tracker_val
-        self.pointer.restore()
-
-        self.play(
-            ReplacementTransform(self.following_dot, self.hole),
-            ReplacementTransform(self.pointer_label, new_pointer_label),
-            # Move pointer and pointer_label to sqrt(2)
-            self.value_tracker @ np.sqrt(2),
-            variable_val_transform_animation,
-            self.pointer.animate.set_color(RED),
-            run_time=1.5,
-        )
-
-        self.next_slide(
             notes="Wir kennen nur alle Zahlen die als Brüche dargestellt werden können. Wie kann man sqrt 2 als Bruch darstellen?"
         )
 
+        # Start of irrationality of sqrt(2) proof. Move sqrt(2) from previous equation to formula for fraction definition {{{
+        # and write definition of rational numbers
         definition_rational_num = center_markup_text(
             "Jede rationale Zahl kann als",
-            "<i>vollständig gekürzter Bruch</i> dargestellt werden",
+            "<i>vollständig gekürzten Bruch</i> dargestellt werden",
             font_size=30,
         ).move_to(self.TEX_LOC)
 
@@ -981,16 +909,30 @@ class IntroduceNumberSystems(Slide):
         formula.shift(ORIGIN - formula.submobjects[1].get_center())
 
         self.play(
-            FadeOut(self.variable_val, self.number_line, self.pointer, self.hole),
-            ReplacementTransform(new_pointer_label, formula.submobjects[2]),
+            ReplacementTransform(
+                VGroup(pythag_theorem.get_r1_mobj(), pythag_theorem.get_r2_mobj()),
+                formula.submobjects[-1],
+            ),
+            FadeOut(
+                VGroup(
+                    pythag_theorem.get_l1_mobj(),
+                    pythag_theorem.get_l2_mobj(),
+                    pythag_theorem.get_equal_sign_mobj(),
+                )
+            ),
         )
+
+        # Remove parent mobject of all of the pythag_theorem submobjects
+        self.remove(pythag_theorem)
 
         self.play(
             Write(definition_rational_num),
+            # Only write rest of formula, since the sqrt(2) has already been moved
             Write(VGroup(formula.submobjects[0:-1])),
             run_time=2,
-        )
+        )  # }}}
 
+        # Rest of irrationality of sqrt(2) proof {{{
         unfolded_formula = MathTex(r"\frac{a}{b} = \sqrt{2}", font_size=70).move_to(
             formula
         )
@@ -1080,9 +1022,9 @@ class IntroduceNumberSystems(Slide):
                 ([0, 1, 5], [0]),
                 ([4], []),  # Remove fraction dividing line
             )
-        )
+        )  # }}}
 
-        self.next_slide(
+        self.next_slide(  # {{{
             notes="Wir haben gezeigt, dass es keinen vollständig gekürzten Bruch gibt, um die Wurzel 2 darzustellen. \n Weil jede Rationale Zahl durch einen vollständig gekürzten Bruch dargestellt werden kann, kann es die Wurzel zwei nicht im Bereich der Rationalen Zahlen geben. Man kann es sich als Loch vorstellen — Ähnlich wie bei den Ganzen bzw. Natürlichen Zahlen"
         )
 
@@ -1102,14 +1044,6 @@ class IntroduceNumberSystems(Slide):
                 number_label,
             )
         )
-
-        self.next_slide()
-
-        self.variable_val = VariableVal(
-            self.TEX_LOC, r"\sqrt{2}", "", r"\text{\large ?}", rhs_prt1_color=RED
-        )
-
-        self.play(FadeOut(definition_rational_num), FadeIn(self.variable_val))
 
     def conclusion(self):
         self.play(FadeOut(*self.mobjects))
